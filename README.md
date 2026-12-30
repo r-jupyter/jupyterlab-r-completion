@@ -35,6 +35,9 @@ R stops, and asks what to do. At its prompt:
 The prompt looks like a cell of its own, with the calls that led where R stopped above
 it: `f() › g()` when `g()`, called by `f()`, stopped.
 
+What was answered looks the same, until the page reloads: the notebook saves it as
+text.
+
 It works in notebooks and in consoles. In cells, jupyter.completion needs no
 extension: JupyterLab's own completer shows what it finds.
 

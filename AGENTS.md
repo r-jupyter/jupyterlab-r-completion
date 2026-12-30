@@ -15,7 +15,8 @@ JupyterLab extension template (`.copier-answers.yml`), through jupyterlab-r-run.
 - `src/conversation.ts`: asks as replies to the prompt, and keeps from JupyterLab the
   prompt that follows each question.
 - `src/completer.ts`: the keys, in JupyterLab's own prompt, with listeners on the page.
-- `src/dress.ts`: the look of the prompt, with the calls that led there.
+- `src/dress.ts`: the look of the prompt, with the calls that led there, and of what
+  was answered.
 - `src/menu.ts`: the completions and the help.
 - `src/capabilities.ts`: tells kernels that the frontend speaks the protocol. The
   same file in all of r-jupyter's extensions.
@@ -37,6 +38,8 @@ with the Python kernel playing the R package's part, or with R through
 - JupyterLab's prompt is styled, and keeps its history: it isn't replaced, as other
   extensions could do that too. The keys do what they always do in other prompts.
 - The focus stays in the prompt.
+- What changes in outputs is the page, never their model: what is saved is what the
+  kernel and JupyterLab wrote.
 - The extension knows nothing of R. The protocol is PROTOCOL.md, here: a change that an
   older side would misunderstand gets a new version (`PROTOCOL_VERSIONS` in
   `src/protocol.ts`), and PROTOCOL.md changes first, with jupyter.completion.
