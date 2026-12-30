@@ -153,6 +153,18 @@ test.describe('the prompt of a debugger', () => {
       await page.keyboard.press('Enter');
       await expect(outputs(page)).toContainText('42');
       await expect(outputs(page)).not.toContainText(/answer|local_other/);
+      // The answer looks like a cell that ran, and is saved as text.
+      const ran = page.locator('.jp-r-PromptAnswer');
+      await expect(ran).toHaveCount(1);
+      await expect(ran.locator('.jp-OutputPrompt')).toHaveText('Browse[1]>');
+      await expect(ran.locator('pre')).toHaveText('print(local_thing)');
+      if (place === 'notebook') {
+        const saved = await page.evaluate(() => {
+          const panel = window.jupyterapp.shell.currentWidget as any;
+          return JSON.stringify(panel.content.model.toJSON().cells[0].outputs);
+        });
+        expect(saved).toContain('Browse[1]>  print(local_thing)');
+      }
       await expect(prompt(page)).toHaveCount(1);
     });
   }
