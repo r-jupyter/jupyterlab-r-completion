@@ -79,10 +79,7 @@ function dressAnswer(item: Element, prompts: Set<string>): void {
   for (const prompt of prompts) {
     // JupyterLab writes a space between the prompt and the answer.
     const start = `${prompt} `;
-    if (
-      first.data.startsWith(start) &&
-      !/\n./s.test(text.textContent ?? '')
-    ) {
+    if (first.data.startsWith(start) && !/\n./s.test(text.textContent ?? '')) {
       item.classList.add(ANSWER);
       side.textContent = prompt.trim();
       first.data = first.data.slice(start.length);
